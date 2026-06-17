@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Gevin Arkana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0b1121; /* Sangat Gelap - Hampir Hitam */
+            --accent-color: #f59e0b;  /* Emas Amber - Kontras Elegan */
+            --accent-hover: #fbbf24;
+            --text-color: #d1d5db;    /* Abu Terang */
+            --heading-color: #f3f4f6; /* Hampir Putih */
+            --bg-card: #111827;      /* Sedikit Lebih Terang dari Primary */
+            --bg-card-hover: #1f2937;
+            --nav-blur: rgba(11, 17, 33, 0.9);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background: #030712; /* Warna Background Latar */
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--heading-color);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- ANIMASI CSS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navbar - Tampilan Minimalis Samping */
+        nav {
+            background-color: var(--nav-blur);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            position: fixed; 
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(245, 158, 11, 0.2);
+        }
+
+        nav .logo {
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--heading-color);
+            letter-spacing: -1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        nav .logo::after {
+            content: '.';
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            position: relative; /* PERBAIKAN: Supaya garis hover ::after tidak berantakan */
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.4s ease, transform 0.3s ease;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            width: 100%;
+            height: 1px;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+        
+        nav ul li a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            justify-content: center;
+            padding: 180px 10% 120px; 
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            border: 3px solid rgba(245, 158, 11, 0.1);
+            z-index: -1;
+            transform: rotate(-5deg);
+        }
+
+        .hero-logo {
+            width: 150px; 
+            height: 150px;
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 4px solid var(--accent-color); 
+            margin-bottom: 30px; 
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); 
+            animation: slideInDown 1s ease forwards;
+        }
+
+        .hero-text {
+            animation: slideInDown 1.2s ease forwards;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            color: var(--heading-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+        
+        .hero-text h1 strong {
+            color: var(--accent-color);
+        }
+
+        .hero-text h2 {
+            font-size: 26px;
+            color: var(--heading-color);
+            font-weight: 600;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif; 
+        }
+
+        .hero-text p {
+            color: var(--text-color);
+            margin: 0 auto 40px;
+            text-align: center;
+            max-width: 900px;
+            font-weight: 300;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--heading-color);
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: 2px solid var(--accent-color);
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.2);
+        }
+        
+        .btn-contact {
+            background-color: var(--heading-color);
+            color: var(--primary-color);
+            border-color: var(--heading-color);
+        }
+        
+        .btn-contact:hover {
+            border-color: var(--accent-hover);
+        }
+
+        /* Container & Section Base */
+        .container {
+            padding: 120px 10%;
+        }
+
+        .section-title {
+            text-align: left;
+            font-size: 38px;
+            color: var(--heading-color);
+            margin-bottom: 70px;
+            position: relative;
+            font-weight: 700;
+            padding-left: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 8px;
+            height: 100%;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        /* Card Layout */
+        .card {
+            background-color: var(--bg-card);
+            padding: 45px;
+            border-radius: 0;
+            box-shadow: none;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s ease;
+            position: relative;
+            text-align: left;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .card:hover {
+            transform: scale(1.02) rotate(-1deg);
+            background-color: var(--bg-card-hover);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card h3 {
+            font-size: 26px;
+            color: var(--heading-color);
+            margin-bottom: 10px;
+        }
+
+        .card .card-left .subtitle {
+            color: var(--accent-color);
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .card .card-left p {
+            font-size: 13px;
+            color: #9ca3af;
+            font-weight: 300;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            grid-column: span 2;
+            text-align: left;
+        }
+
+        .card ul li {
+            margin-bottom: 15px;
+            color: var(--text-color);
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        /* Grid Layout untuk Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .skills-category {
+            background-color: var(--bg-card);
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+        
+        .skills-category:hover {
+            transform: scale(1.03) rotate(1deg);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .skills-category h3 {
+            font-size: 24px;
+            color: var(--heading-color);
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skills-category h3 i {
+            margin-right: 15px;
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            list-style: none;
+        }
+
+        .skill-list li {
+            position: relative;
+            color: var(--text-color);
+            padding-left: 20px;
+            font-size: 15px;
+            font-weight: 300;
+            text-align: left;
+        }
+
+        .skill-list li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-list li:hover {
+            color: var(--heading-color);
+            padding-left: 25px;
+            font-weight: 500;
+        }
+        
+        .skill-list li:hover::before {
+            transform: scale(1.5);
+        }
+
+        /* Hubungi Saya / Footer */
+        .contact-section {
+            background-color: var(--bg-card);
+            color: var(--text-color);
+            text-align: left;
+            padding: 120px 10%;
+            border-top: 2px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .contact-section h2 {
+            font-size: 38px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .contact-section .contact-subtitle {
+            color: var(--accent-color);
+            font-size: 18px;
+            margin-bottom: 70px;
+            font-weight: 400;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .contact-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-item {
+            font-size: 17px;
+            color: var(--text-color);
+            background: #080c17;
+            padding: 25px;
+            border-radius: 0;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+        
+        .contact-item:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .contact-item i {
+            margin-right: 20px;
+            color: var(--accent-color);
+            font-size: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover i {
+            color: var(--heading-color);
+            transform: rotate(15deg);
+        }
+        
+        .contact-text-final {
+            flex: 1;
+            background: transparent;
+            padding: 40px;
+            border: 1px solid rgba(245, 158, 11, 0.1);
+            color: #9ca3af;
+            font-size: 15px;
+            font-weight: 300;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            text-align: left;
+        }
+        
+        .contact-text-final::after {
+            content: '“';
+            font-family: 'Playfair Display', serif;
+            position: absolute;
+            top: -30px;
+            right: 20px;
+            font-size: 100px;
+            color: rgba(245, 158, 11, 0.1);
+        }
+
+        /* Section Visualisasi Logo Profil */
+        .visual-section {
+            display: flex; 
+            flex-direction: column; /* PERBAIKAN: Agar judul berada di atas frame foto di HP */
+            justify-content: center; 
+            align-items: center; 
+            padding: 100px 10%; 
+            background-color: var(--bg-card);
+        }
+
+        .profile-frame {
+            width: 300px; 
+            height: 300px; 
+            border-radius: 50%; 
+            border: 10px solid var(--heading-color); /* PERBAIKAN: Mengganti --white yang tidak terdefinisi */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1); 
+            overflow: hidden; 
+            background-color: #1a202c; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            position: relative;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 30px;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            font-weight: 300;
+        }
+        
+        footer strong {
+            color: var(--heading-color);
+        }
+
+        /* --- RESPONSIVE MOBILE HANDPHONE --- */
+        @media (max-width: 768px) {
+            nav { 
+                padding: 15px 5%; 
+                flex-direction: column; 
+                gap: 10px; 
+                text-align: center; 
+            }
+            nav ul { 
+                margin-top: 5px; 
+                flex-wrap: wrap; 
+                justify-content: center; 
+                gap: 10px; 
+            }
+            nav ul li { 
+                margin: 0; 
+            }
+            .hero { 
+                padding: 220px 5% 100px; /* Ditambah sedikit padding atas agar tidak tertutup nav menu di HP */
+            }
+            .hero-logo { 
+                width: 120px; 
+                height: 120px; 
+            } 
+            .hero-text h1 { 
+                font-size: 34px; 
+            }
+            .hero-text h2 { 
+                font-size: 20px; 
+            }
+            .btn-container { 
+                flex-direction: column; 
+                gap: 15px; 
+            }
+            .container { 
+                padding: 80px 5%; 
+            }
+            .section-title { 
+                font-size: 32px; 
+                margin-bottom: 40px;
+            }
+            .card { 
+                grid-template-columns: 1fr; 
+                padding: 30px; 
+                gap: 20px; 
+            }
+            .card:hover { 
+                transform: scale(1.01) rotate(0deg); 
+            }
+            .card ul { 
+                grid-column: span 1; 
+            }
+            .skills-grid { 
+                grid-template-columns: 1fr; 
+            }
+            .skills-category { 
+                padding: 30px; 
+            }
+            .skills-category:hover { 
+                transform: scale(1.02) rotate(0deg); 
+            }
+            .contact-container { 
+                flex-direction: column; 
+                gap: 40px; 
+            }
+            .contact-text-final { 
+                padding: 30px; 
+            }
+            .contact-text-final::after { 
+                top: -20px; 
+                font-size: 80px;
+            }
+            .visual-section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Gevin.Dev</div>
+        <ul>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#pendidikan">Pendidikan</a></li>
+            <li><a href="#proyek">Proyek</a></li>
+            <li><a href="#keahlian">Keahlian</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="tentang">
+        <img src="assets/pertama1.jpg" alt="Logo Profil Gevin Arkana" class="hero-logo">
+        <div class="hero-text">
+            <h1>Halo, Saya <strong>Gevin Arkana</strong></h1>
+            <h2>Siswa PPLG & Junior Web Developer</h2>
+            <p>
+                Saya adalah siswa SMKN 1 Ciomas Jurusan PPLG (Pengembangan Perangkat Lunak dan Game) yang memiliki ketertarikan kuat dalam bidang rekayasa perangkat lunak dan pengembangan aplikasi web. Memiliki pondasi yang solid dalam pemrograman PHP dan framework Laravel, serta berpengalaman dalam merancang antarmuka pengguna (UI) yang fungsional. Berkomitmen tinggi untuk terus belajar, disiplin, dan siap mengaplikasikan kemampuan teknis secara produktif dalam program Praktik Kerja Lapangan (PKL).
+            </p>
+            <div class="btn-container">
+                <a href="#kontak" class="btn"><i class="fa-solid fa-paper-plane"></i> Hubungi untuk PKL</a>
+                <a href="#proyek" class="btn btn-contact"><i class="fa-solid fa-briefcase"></i> Lihat Proyek</a>
+            }
+            </div>
+        </div>
+    </section>
+
+    <section class="container reveal" id="pendidikan">
+        <h2 class="section-title">Pendidikan</h2>
+        <div class="card">
+            <div class="card-left">
+                <h3>SMKN 1 Ciomas</h3>
+                <div class="subtitle">PPLG | SMKN 1 Ciomas</div>
+                <p>2024 - 2027</p>
+            </div>
+            <ul>
+                <li>Fokus kompetensi meliputi rekayasa perangkat lunak dan pengembangan aplikasi berbasis web.</li>
+                <li>Mempelajari manajemen basis data yang efisien dan implementasi prinsip UI/UX design.</li>
+                <li>Aktif terlibat dalam kegiatan praktik penyusunan sistem informasi sekolah.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="container reveal" id="proyek">
+        <h2 class="section-title">Pengalaman Proyek</h2>
+        <div class="card">
+            <div class="card-left">
+                <h3>Sistem Peminjaman Barang Berbasis Web</h3>
+                <div class="subtitle">Peran: Backend & UI Programmer</div>
+                <p>Proyek Aplikasi Web</p>
+            </div>
+            <ul>
+                <li>Membangun dan mengembangkan arsitektur sistem peminjaman barang menggunakan framework <strong>Laravel</strong> dan <strong>PHP</strong>.</li>
+                <li>Merancang struktur database relasional untuk fungsionalitas manajemen aset dan pencatatan log peminjaman.</li>
+                <li>Mendesain antarmuka (UI) website yang intuitif, responsif, dan mudah dioperasikan oleh pengguna.</li>
+                <li>Mengintegrasikan logika bisnis aplikasi utama guna meminimalisir kesalahan fungsional sistem.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="container reveal" id="keahlian">
+        <h2 class="section-title">Keahlian & Kompetensi</h2>
+        <div class="skills-grid">
+            <div class="skills-category">
+                <h3><i class="fa-solid fa-code"></i> Hard Skill (Teknis)</h3>
+                <ul class="skill-list">
+                    <li>HTML & CSS</li>
+                    <li>PHP</li>
+                    <li>Laravel Framework</li>
+                    <li>Desain UI/UX</li>
+                    <li>Canva Design</li>
+                    <li>Troubleshooting Software</li>
+                    <li>CapCut Video Editing</li>
+                </ul>
+            </div>
+            <div class="skills-category">
+                <h3><i class="fa-solid fa-user-gear"></i> Soft Skill (Interpersonal)</h3>
+                <ul class="skill-list">
+                    <li>Komunikasi Efektif</li>
+                    <li>Kerja Sama Tim</li>
+                    <li>Problem Solving</li>
+                    <li>Manajemen Waktu</li>
+                    <li>Disiplin & Tanggung Jawab</li>
+                    <li>Adaptasi Cepat</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section reveal" id="kontak">
+        <h2>Mari Berkolaborasi</h2>
+        <p class="contact-subtitle">Tersedia untuk posisi magang/PKL bidang Web Development atau Teknologi Informasi.</p>
+        <div class="contact-container">
+            <div class="contact-info">
+                <a href="https://wa.me/6281330702418" target="_blank" class="contact-link">
+                    <div class="contact-item"><i class="fa-brands fa-whatsapp"></i> 0813 3070 2418</div>
+                </a>
+                
+                <a href="mailto:gevinarkana03@gmail.com" class="contact-link">
+                    <div class="contact-item"><i class="fa-solid fa-envelope"></i> gevinarkana03@gmail.com</div>
+                </a>
+                
+                <div class="contact-item"><i class="fa-solid fa-location-dot"></i> Ciomas, Bogor, Jawa Barat</div>
+            </div>
+            <div class="contact-text-final">
+                <p>Saya percaya bahwa kolaborasi dan pembelajaran berkelanjutan adalah kunci untuk menciptakan inovasi teknologi yang berdampak.</p>
+                <p>Saya siap memberikan kontribusi terbaik, disiplin penuh, dan etos kerja yang tinggi untuk tumbuh bersama dalam lingkungan praktis.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="visual-section">
+        <div class="section-title">Visualisasi Logo Profil</div>
+        <div style="width: 100%; max-width: 800px; display: flex; justify-content: center;">
+            <div class="profile-frame">
+                <img src="assets/kedua2.jpg" alt="Visualisasi Logo Gevin Arkana" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <strong>Gevin Arkana</strong>. All Rights Reserved. | Portofolio Persiapan PKL.</p>
+    </footer>
+
+    <script>
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
